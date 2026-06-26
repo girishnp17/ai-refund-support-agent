@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria — Refund Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <div class="brand-title">Aria</div>
+          <div class="brand-sub">Refund support agent</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="modelBadge" class="badge">…</span>
+        <a class="link-btn" href="/voice" target="_blank">🎙 Voice ↗</a>
+        <a class="link-btn" href="/admin" target="_blank">Admin console ↗</a>
+      </div>
+    </header>
+
+    <main class="chat-layout">
+      <aside class="persona">
+        <div class="eyebrow">Signed in as</div>
+        <select id="customerSelect" class="select"></select>
+        <div id="personaCard" class="persona-card"></div>
+        <div class="persona-hint">Switch customer to drive a different policy outcome — no login, just a simulated session.</div>
+
+        <a class="voice-card" href="/voice" target="_blank">
+          <div class="voice-head"><span class="mic">🎙</span> Voice mode</div>
+          <div class="voice-sub">Talk to Aria in the browser — same agent, tools and policy, by voice.</div>
+          <span class="voice-cta">Open voice console →</span>
+          <div class="voice-meta">LiveKit · Cartesia STT/TTS · Groq</div>
+        </a>
+      </aside>
+
+      <section class="chat">
+        <div id="thread" class="thread"></div>
+        <div id="status" class="status" hidden><span class="dot"></span><span id="statusText"></span></div>
+        <form id="composer" class="composer">
+          <input id="input" class="input" type="text" autocomplete="off"
+                 placeholder="Ask for a refund — e.g. “I'd like a refund for ORD-1001”" />
+          <button class="send" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Ops Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <div class="brand-title">Refund Ops Console</div>
+          <div class="brand-sub">Agent reasoning · CRM · policy</div>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-view="reasoning">Reasoning</button>
+        <button class="tab" data-view="crm">CRM</button>
+        <button class="tab" data-view="policy">Policy</button>
+      </nav>
+      <div class="topbar-right">
+        <span id="modelBadge" class="badge">…</span>
+        <label class="badge" style="cursor:pointer"><input type="checkbox" id="followLatest" checked style="margin:0 4px 0 0;vertical-align:-1px" />follow latest</label>
+        <a class="link-btn" href="/" target="_blank">Customer chat ↗</a>
+      </div>
+    </header>
+
+    <!-- REASONING -->
+    <div class="view active" id="view-reasoning">
+      <div class="admin-layout">
+        <aside class="sessions">
+          <div class="eyebrow">Sessions</div>
+          <div id="sessionList"></div>
+        </aside>
+        <section class="trace-pane">
+          <div class="trace-head">
+            <div class="t" id="traceTitle">Select a session</div>
+            <span class="badge badge-live" id="liveBadge" hidden><span class="dot"></span> live</span>
+          </div>
+          <div id="trace" class="trace">
+            <div class="empty">Run a refund in the customer chat — its reasoning streams here, step by step.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- CRM -->
+    <div class="view" id="view-crm">
+      <div class="scroll-view">
+        <div class="view-head">
+          <h2>Customer database</h2>
+          <p>The mock CRM the agent reads — 15 customers and their orders, seeded in Postgres.</p>
+        </div>
+        <table class="crm-table">
+          <thead>
+            <tr><th>Customer</th><th>Order</th><th>Item</th><th>Amount</th><th>Delivered</th><th>Status</th><th>Attributes</th></tr>
+          </thead>
+          <tbody id="crmBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- POLICY -->
+    <div class="view" id="view-policy">
+      <div class="scroll-view">
+        <div class="view-head">
+          <h2>Refund policy</h2>
+          <p>The strict, versioned document the agent enforces via the deterministic policy engine.</p>
+        </div>
+        <div id="policyDoc" class="policy-doc"></div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

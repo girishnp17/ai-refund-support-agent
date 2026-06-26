@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria — Voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <div class="brand-title">Aria · Voice</div>
+          <div class="brand-sub">Talk to the refund agent</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="modelBadge" class="badge">…</span>
+        <a class="link-btn" href="/" target="_blank">Chat ↗</a>
+        <a class="link-btn" href="/admin" target="_blank">Admin ↗</a>
+      </div>
+    </header>
+
+    <main class="voice-stage">
+      <div class="eyebrow">Calling as</div>
+      <select id="customerSelect" class="select voice-select"></select>
+
+      <button id="orb" class="orb" aria-label="Start call">
+        <span class="orb-icon">🎙</span>
+      </button>
+      <div id="status" class="voice-status">Tap to start the call</div>
+
+      <div class="voice-controls">
+        <button id="muteBtn" class="vbtn" hidden>Mute</button>
+        <button id="endBtn" class="vbtn vbtn-end" hidden>End call</button>
+      </div>
+
+      <div id="transcript" class="transcript"></div>
+      <div class="voice-foot">LiveKit · Cartesia STT/TTS · Groq · same agent &amp; policy as chat</div>
+    </main>
+  </div>
+  <script src="/static/voice.js"></script>
+</body>
+</html>
