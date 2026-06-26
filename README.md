@@ -8,8 +8,7 @@ decided by a deterministic policy engine, so the model can *communicate* a decis
 It ships with a **customer chat UI**, an **admin console that streams the agent's reasoning live**, and a
 **voice mode** (the bonus) where the *same* agent answers by speech.
 
-> 🎥 **Video walkthrough:** _paste your Loom / Google Drive link here_
-> &nbsp;·&nbsp; 📦 **Repo:** https://github.com/girishnp17/ai-refund-support-agent
+> 📦 **Repo:** https://github.com/girishnp17/ai-refund-support-agent
 
 ---
 
