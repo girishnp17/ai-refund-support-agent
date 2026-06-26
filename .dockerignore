@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+_bmad/
+_bmad-output/
+.claude/
+node_modules/
+*.png
+tests/__pycache__/

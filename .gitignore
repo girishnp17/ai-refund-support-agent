@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Env / secrets
+.env
+.env.local
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+
+# BMad tooling (not part of the app). Curated PRD/epics copied into docs/ instead.
+_bmad-output/
+_bmad/
+.claude/

@@ -1,0 +1,85 @@
+# Single compose to run the whole stack.
+#
+#   docker compose up --build          → Postgres + LiveKit + web app (chat + admin)
+#   docker compose --profile voice up  → also start the voice dev worker (needs CARTESIA_API_KEY)
+#
+# Web app:   http://localhost:8000/   (chat)   ·   /admin   (reasoning · CRM · policy)
+# Voice:     simplest path is local console mode — `python -m voice.agent console`
+#            (the compose `voice` service is the LiveKit room/dev-worker variant).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: refunds_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: refunds
+    ports:
+      # Host port 5433 by default to avoid clashing with a local Postgres on 5432.
+      # Override with DB_PORT if needed. (Containers talk to "db:5432" internally.)
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - refunds_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d refunds"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  # LiveKit server in --dev mode: fixed dev creds (api key "devkey", secret "secret").
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: refunds_livekit
+    command: --dev --bind 0.0.0.0
+    # Host networking so WebRTC ICE candidates use a host-reachable IP. In bridge
+    # mode LiveKit advertises its container IP (172.x), which the browser on the
+    # host can't reach for media. Linux only. (Ports 7880/7881/7882 bind on host.)
+    network_mode: host
+
+  # FastAPI app: customer chat + admin reasoning/CRM/policy. Seeds on start.
+  web:
+    build: .
+    container_name: refunds_web
+    command: sh -c "python -m db.seed && uvicorn api.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      # Inside the compose network the DB is reachable as host "db" on 5432.
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/refunds
+      # Browser reaches LiveKit on the host port; tokens are minted with the dev creds.
+      LIVEKIT_PUBLIC_URL: ws://localhost:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+    env_file:
+      - .env            # LLM_API_KEY, CARTESIA_API_KEY, etc. (gitignored)
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./web:/app/web   # serve UI from disk so static edits don't need a rebuild
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Voice worker: connects the SAME LangGraph agent to LiveKit rooms (auto-dispatched
+  # when the browser /voice page joins). Needs CARTESIA_API_KEY + LLM_API_KEY in .env.
+  voice:
+    build: .
+    container_name: refunds_voice
+    command: python -m voice.agent dev
+    # Host networking too, so the worker and the browser share LiveKit's host-network
+    # media path. On host net the worker reaches db + livekit via localhost.
+    network_mode: host
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5433/refunds
+      LIVEKIT_URL: ws://localhost:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+    env_file:
+      - .env
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      livekit:
+        condition: service_started
+
+volumes:
+  refunds_pgdata:
