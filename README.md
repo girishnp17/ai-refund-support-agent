@@ -8,7 +8,8 @@ decided by a deterministic policy engine, so the model can *communicate* a decis
 It ships with a **customer chat UI**, an **admin console that streams the agent's reasoning live**, and a
 **voice mode** (the bonus) where the *same* agent answers by speech.
 
-> 🎥 **Loom walkthrough:** _add your link here_  ·  📦 **Repo:** _add your link here_
+> 🎥 **Video walkthrough:** _paste your Loom / Google Drive link here_
+> &nbsp;·&nbsp; 📦 **Repo:** https://github.com/girishnp17/ai-refund-support-agent
 
 ---
 
@@ -204,10 +205,3 @@ Dockerfile · docker-compose.yml   # Postgres + LiveKit + web + voice
 - **Groq `gpt-oss-120b` via `ChatGroq`.** Fast inference (the reasoning trace streams crisply), and unlike
   `llama-*` / `gpt-oss-20b` on Groq it emits clean JSON tool calls rather than malformed ones.
 - **Observability as a feature.** Reasoning is structured, persisted, and streamed — not buried in logs.
-
-## Scope (deliberately out)
-
-- **No authentication** — the customer switcher simulates a logged-in session.
-- **Refund is recorded, not charged** — `process_refund` marks the order refunded in Postgres; no payment
-  processor is integrated.
-- Secrets come only from `.env` (gitignored); `.env.example` documents the required variables.
